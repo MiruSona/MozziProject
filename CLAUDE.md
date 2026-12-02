@@ -15,7 +15,8 @@
 - **첫 편집 하나(아래 줄) 말고는 아무리 작은 작업이어도 서브에이전트에게 맡긴다.** 파일 한 줄 고치기도 마찬가지다.
 - 모델은 일의 성격으로 고른다.
   - **설계 · 새 핵심 코드 · 판단이 섞인 조사 = Opus** — Agent 도구로 띄운다 (조사 `Explore`, 설계 `Plan`, 작업 `general-purpose`).
-    `general-purpose` 는 계정의 경량 정의다(읽기·검색·셸·편집만). 웹·브라우저·computer-use·MCP·Skill 도구·하위 서브·Artifact 가 필요하면 `subagent_type: "claude"` 로 띄운다.
+    `general-purpose` 는 계정의 경량 정의다(읽기·검색·셸·편집만). 스킬은 서브에게 `SKILL.md` 경로를 주고 Read 로 읽힌다. 페이지(Artifact)는 서브가 파일까지 만들고 게시는 메인이 한다.
+    웹·브라우저·computer-use·MCP·하위 서브가 필요할 때만 `subagent_type: "claude"` 로 띄우고 prompt 에 탈출 까닭 한 줄을 적는다. 탈출 조건은 model-guard 가 정하고 막으면서 알려 준다 — 글과 훅이 어긋나면 훅을 따른다 (자세한 건 model-guard README).
   - **긴 입력 훑기·요약·현황 정리 · 짧은 수정 · 단순 반복 · 기록성 문서 작성 · 편집 묶음 · 200줄급 생성 · 판단 조금 섞인 일 = 로컬 Flash-Next**
     (미니PC Strata 엔진 위 한 모델, 10-16 부터. 로컬 프로필은 `recommend` 하나만 쓴다.
     **단 200줄 넘는 생성·동작보존 리팩터링은 금지** — 조용히 틀리고 "지켰다"고 보고한다, 실측 2026-09-02)
